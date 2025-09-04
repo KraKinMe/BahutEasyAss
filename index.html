@@ -121,7 +121,9 @@
         let isTimerRunning = false;
         let typingTimer;
 
-        const apiKey = ""; // The environment will provide this
+        // You must paste your own API key from Google AI Studio here
+        // This is not recommended for production apps for security reasons
+        const apiKey = "AIzaSyD8A0GYGREIc2KOu-OTgkNcthAvddx-QSU";
         const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
         
         // --- Utility Functions ---
@@ -168,6 +170,10 @@
 
         // --- Gemini API Functions ---
         const getTopics = async () => {
+            if (!apiKey) {
+                showMessage("Please add your Gemini API key to the code to use this feature.", "error");
+                return;
+            }
             const userQuery = "Provide a single, short essay topic (maximum 10 words) that is related to corporate life or work culture.";
             const payload = {
                 contents: [{ parts: [{ text: userQuery }] }],
@@ -206,6 +212,10 @@
         };
 
         const getEssayFeedback = async (essayText) => {
+            if (!apiKey) {
+                showMessage("Please add your Gemini API key to the code to use this feature.", "error");
+                return;
+            }
             if (essayText.trim().length === 0) {
                 showMessage("Please write an essay before getting feedback.", "info");
                 return;
